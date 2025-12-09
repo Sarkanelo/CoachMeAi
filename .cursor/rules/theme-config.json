@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "theme_name": "Industrial_Street_V1",
+    "inspiration": ["Brutalist", "Deconstructed Fashion", "Utilitarian", "Swiss Modernism"],
+    "vibe_keywords": ["Raw", "Irony", "Bold", "Technical", "Unfinished"]
+  },
+  "design_tokens": {
+    "colors": {
+      "palette": {
+        "primary": "#000000",
+        "secondary": "#FFFFFF",
+        "accent_warm": "#FF3B30", 
+        "accent_cool": "#CCFF00",
+        "neutral_bg": "#F2F2F2",
+        "neutral_surface": "#E6E6E6",
+        "industrial_grey": "#8C8C8C"
+      },
+      "usage": {
+        "background": "var(--neutral_bg)",
+        "text_primary": "#000000",
+        "text_secondary": "#595959",
+        "border_color": "#000000"
+      }
+    },
+    "typography": {
+      "font_family_heading": "Helvetica Neue, Arial Black, sans-serif",
+      "font_family_body": "Courier New, monospace",
+      "styles": {
+        "h1": {
+          "weight": "900",
+          "text_transform": "uppercase",
+          "letter_spacing": "-1.5px",
+          "line_height": "0.9"
+        },
+        "label": {
+          "font_family": "Courier New, monospace",
+          "text_transform": "uppercase",
+          "size": "0.75rem",
+          "letter_spacing": "1px"
+        },
+        "quote_style": {
+          "prefix": "\"",
+          "suffix": "\"",
+          "font_style": "italic",
+          "weight": "bold"
+        }
+      }
+    },
+    "layout": {
+      "border_radius": "0px",
+      "border_width": "2px",
+      "spacing_unit": "8px",
+      "container_style": "visible_grid_lines"
+    },
+    "visual_assets": {
+      "textures": ["diagonal_caution_stripes", "concrete_noise", "duct_tape_elements"],
+      "iconography": "utilitarian_symbols_arrows"
+    }
+  },
+  "component_rules": {
+    "buttons": {
+      "default": {
+        "bg": "transparent",
+        "text": "#000000",
+        "border": "2px solid #000000",
+        "shadow": "4px 4px 0px #000000",
+        "hover": {
+          "bg": "#000000",
+          "text": "#FFFFFF",
+          "transform": "translate(2px, 2px)",
+          "shadow": "none"
+        }
+      },
+      "cta": {
+        "bg": "#FF3B30",
+        "text": "#FFFFFF",
+        "label_format": "INSERT \"TEXT\" HERE"
+      }
+    },
+    "cards": {
+      "style": "brutalist",
+      "elements": [
+        "visible_metadata_tags",
+        "barcode_decoration",
+        "safety_stripe_footer"
+      ]
+    }
+  },
+  "vibecoder_instructions": {
+    "system_prompt": "Generate UI components that look like industrial prototypes. Use Helvetica Bold for headers in all caps. Wrap key nouns in double quotes (e.g., \"WORKOUT\", \"START\"). Use 2px solid black borders for containers. Add decorative elements like safety diagonal stripes (CSS repeating-linear-gradient) and small technical specs (like 'FIG. 1' or timestamps) in monospace font in the corners of elements. Avoid soft shadows; use hard drop shadows or no shadows."
+  }
+}

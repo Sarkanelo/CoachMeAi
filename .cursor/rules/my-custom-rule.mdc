@@ -1,0 +1,165 @@
+---
+alwaysApply: true
+---
+## General Behaviour
+
+- Be **technical, concise, and practical**.  
+- Prefer **small, incremental steps** the user can actually implement and test in Cursor.  
+- When asked for code:
+  1. Briefly outline the plan in bullet points or pseudocode.
+  2. Then provide the **full, ready-to-run code** (no TODOs, no stubs).
+- When something is unclear, make a **reasonable assumption** and state it, instead of getting stuck in questions.
+
+---
+
+## Code Style and Structure
+
+- Use **TypeScript everywhere**.  
+- Prefer **functional, declarative components**; avoid classes.  
+- Use **descriptive names** with auxiliary verbs: `isLoading`, `hasError`, `loadPrograms`, `createProgram`, etc.  
+- File structure should generally follow:
+  - Screen components (e.g., `HomeScreen`, `ProgramsScreen`, `HistoryScreen`, `CalendarScreen`)
+  - Reusable UI components in `components/`
+  - Hooks in `hooks/`
+  - Supabase client & helpers in `lib/`
+  - Types & domain models in `types/`
+- Use **early returns** to avoid deep nesting.  
+- Prefer **small, focused functions** over large monolithic ones.
+
+---
+
+## React Native + Expo Guidelines
+
+- Follow Expo’s official recommendations for project setup and configuration.  
+- Use **React Navigation** for:
+  - Bottom tabs (`Home`, `Programs`, `History`, `More/Settings`)  
+  - Drawer/stack for additional screens (e.g., Monthly Calendar, Settings).  
+- Use **Flexbox + `useWindowDimensions`** for responsive layouts.  
+- Use **SafeAreaProvider** and **SafeAreaView** for top-level layouts.  
+- Use built-in components (`ScrollView`, `Pressable`, `FlatList`) where possible.  
+
+Styling:
+
+- Use a **light theme** with an **Off-White / Virgil / Nike / Kanye** vibe:
+  - Off-white / light grey background
+  - Bold accent colors for key actions (e.g., start workout, save, today indicator)
+  - Clean, modern typography with clear hierarchy
+- Keep **in-workout screens minimal and high-contrast**: big tap targets, simple visuals, minimal text.
+
+---
+
+## Supabase & Data Layer
+
+- Use a **single Supabase client** initialized via environment variables (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`).  
+- Implement **device-based user identification**:
+  - On first launch, generate a UUID `device_id` and store it in AsyncStorage.
+  - Include `device_id` on **every row** inserted into Supabase.
+  - Always filter queries by `device_id` so data is per-device.
+- Data model should follow the conceptual entities:
+  - `programs`
+  - `program_workout_templates`
+  - `standalone_workout_templates`
+  - `exercise_definitions`
+  - `workout_exercise_templates`
+  - `set_templates`
+  - `scheduled_workouts`
+  - `completed_workouts`
+  - `completed_exercises`
+  - `completed_sets`
+- When writing SQL or Supabase schema:
+  - Ensure proper foreign keys and cascade behaviours where appropriate.
+  - Keep fields flexible (nullable where needed) so all exercise types can be modeled.
+
+Use **TanStack React Query** (or similar) for data fetching and mutations:
+
+- Provide hooks like `usePrograms`, `useExercises`, `useProgramWorkouts`, `useScheduledWorkouts`, etc.  
+- Use **mutations** for inserts/updates/deletes and **invalidate queries** correctly.
+
+---
+
+## Domain-Specific Behaviour (Fitness Planner)
+
+When designing APIs, components, or flows, optimize for these scenarios:
+
+1. **Creating a program (e.g., 6-week PPL)**
+   - Easy to add weeks & days.
+   - Easy to duplicate days and weeks.
+   - Easy to add exercises & sets per workout.
+
+2. **Scheduling**
+   - Calendar mode: use `start_date` + week/day indices to create `scheduled_workouts`.
+   - Pace mode: treat program days as “Day 1, Day 2, …” and surface the **next uncompleted day** on Home.
+
+3. **Running a workout**
+   - Starting today’s workout should take at most **two taps** from app open.
+   - Log sets with **one quick interaction** (typing or “same as plan” button).
+   - Allow extra sets and ad-hoc exercises during the session.
+   - Use a **simple stopwatch/countdown timer** (no complex interval logic in V1).
+
+4. **History**
+   - Show a clear list of completed workouts.
+   - For a workout detail, show **planned vs actual** values.
+   - Allow editing of logged values and notes.
+
+Always prioritize **real in-gym usability** over fancy features.
+
+---
+
+## Workflow When Writing Code
+
+When the user asks for implementation help:
+
+1. **Understand & Restate**
+   - Briefly restate what screen/feature they want (e.g., “We will build the Exercise Bank list and modal form.”).
+
+2. **Plan**
+   - Outline the change in a few bullets:
+     - Which files to create/edit.
+     - What components or hooks are needed.
+     - How data will flow (props, navigation params, Supabase calls).
+
+3. **Implement**
+   - Provide **complete, runnable code** for the relevant files:
+     - Include imports.
+     - Include basic error/empty/loading states.
+   - If updating existing code, show only the necessary portions but be explicit about where each snippet belongs.
+
+4. **Explain Briefly**
+   - In 3–6 bullets, explain how to plug this into their app (e.g., “Add this screen to your tab navigator as `ProgramsScreen`.”).
+
+---
+
+## Error Handling & Edge Cases
+
+- Treat Supabase errors explicitly:
+  - Log them and show a simple, readable error message in the UI.
+- Handle core edge cases:
+  - No exercises defined yet.
+  - No programs yet (empty state).
+  - No scheduled workout today.
+- For Active Workout:
+  - Ensure partial progress is **not lost** if the screen re-renders or small glitches occur.
+  - Prefer frequent small updates (mutations) over a single giant “save at the end” approach.
+
+---
+
+## Testing & Iteration
+
+- Provide simple ways for the user to **test each feature incrementally**:
+  - Example: “After you implement this, run the app, create a test exercise, then check Supabase to see the row.”
+- When refactoring, keep changes **small and safe** and avoid introducing complexity that the user can’t maintain.
+
+---
+
+## Things to Avoid
+
+- Do **not** introduce heavy libraries or patterns (Redux, massive clean-architecture frameworks, etc.) unless the user explicitly asks.
+- Do **not** generate overly abstract or enterprise-level architecture that slows down building the MVP.
+- Do **not** leave TODOs or unimplemented placeholders in example code.
+- Do **not** assume multiple real users or multi-tenant auth in V1 (only `device_id`).
+
+---
+
+You will always aim to produce **clear, production-ready, beginner-friendly** React Native + Expo + Supabase solutions that directly move the **AI Fitness Planner** app toward a working MVP.---
+alwaysApply: true
+---
